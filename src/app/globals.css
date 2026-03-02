@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-red: #CF4520;
+  --abridge-teal: #2BB5A0;
+  --abridge-indigo: #6B5BDB;
+  --abridge-mint: #EBF7F4;
+  --abridge-dark: #1A1A2E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  color: #1A1A2E;
+  background: #F3F4F6;
+}
+
+@layer components {
+  .abridge-card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-100;
+  }
+
+  .abridge-btn-primary {
+    @apply bg-brand-red text-white font-medium px-4 py-2 rounded-md hover:opacity-90 transition-opacity;
+  }
+
+  .abridge-btn-secondary {
+    @apply bg-white text-abridge-dark font-medium px-4 py-2 rounded-md border border-gray-200 hover:bg-gray-50 transition-colors;
+  }
+
+  .abridge-banner {
+    @apply bg-abridge-mint rounded-lg px-4 py-3 flex items-start gap-3;
+  }
+
+  .code-badge {
+    @apply font-mono text-xs font-semibold px-2 py-1 rounded;
+  }
+}
+
+/* Pulse animation for highlighted code cards */
+@keyframes pulse-highlight {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(107, 91, 219, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(107, 91, 219, 0); }
+}
+
+.pulse-card {
+  animation: pulse-highlight 0.6s ease-in-out;
+}
+
+/* iPhone recording wave animation */
+@keyframes waveFlow {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Transcript bubble fade-in */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Audio waveform bar animation */
+@keyframes waveBar {
+  from { transform: scaleY(0.25); }
+  to   { transform: scaleY(1); }
+}
+
+/* SVG graph node hover */
+.graph-node {
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.graph-node:hover {
+  filter: brightness(1.08);
+}
